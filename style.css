@@ -1,0 +1,643 @@
+/* ==========================================================================
+   Abi HomeBakes — Stylesheet
+   Background: Warm Cream (#FBF6F0) | Primary: Burgundy (#702F3B)
+   Secondary: Muted Wine (#995765)  | Accent: Antique Gold (#C6A36A)
+   Cards: White (#FFFFFF)           | Text: Dark Charcoal (#30272A)
+   Typography: Playfair Display + Poppins
+   ========================================================================== */
+
+:root {
+  --bg-cream: #FBF6F0;
+  --bg-section-alt: #F4ECE3;
+  --bg-surface: #FFFFFF;
+  --color-primary: #702F3B;
+  --color-primary-dark: #57222C;
+  --color-secondary: #995765;
+  --color-accent: #C6A36A;
+  --color-accent-soft: #EFE3D2;
+  --color-text: #30272A;
+  --border-warm: #E5D7CA;
+  --shadow-soft: 0 10px 28px rgba(48, 39, 42, 0.08);
+  --radius-md: 14px;
+  --radius-lg: 20px;
+}
+
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+}
+
+html {
+  scroll-behavior: smooth;
+  overflow-x: clip;
+}
+
+body {
+  margin: 0;
+  background-color: var(--bg-cream);
+  color: var(--color-text);
+  font-family: 'Poppins', system-ui, -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
+  line-height: 1.65;
+  overflow-x: clip;
+  -webkit-font-smoothing: antialiased;
+}
+
+img {
+  display: block;
+  max-width: 100%;
+  height: auto;
+}
+
+h1, h2, h3, h4 {
+  font-family: 'Playfair Display', Georgia, 'Times New Roman', serif;
+  color: var(--color-primary);
+  margin: 0;
+  line-height: 1.25;
+}
+
+p {
+  margin: 0;
+}
+
+a {
+  color: inherit;
+  text-decoration: none;
+}
+
+ul {
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.container {
+  width: 100%;
+  max-width: 1140px;
+  margin-inline: auto;
+  padding-inline: 24px;
+}
+
+.eyebrow {
+  font-family: 'Poppins', sans-serif;
+  font-size: 0.8rem;
+  font-weight: 600;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+  color: var(--color-secondary);
+  margin-bottom: 10px;
+}
+
+/* ==========================================================================
+   1. Navbar
+   ========================================================================== */
+
+.site-header {
+  position: sticky;
+  top: 0;
+  z-index: 20;
+  background-color: rgba(251, 246, 240, 0.94);
+  backdrop-filter: blur(8px);
+  border-bottom: 1px solid var(--border-warm);
+}
+
+.navbar {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 20px;
+  padding-block: 16px;
+}
+
+.brand {
+  display: inline-flex;
+  align-items: center;
+  gap: 10px;
+  font-family: 'Playfair Display', Georgia, serif;
+  font-size: 1.4rem;
+  font-weight: 700;
+  color: var(--color-primary);
+  flex-shrink: 0;
+}
+
+.brand-mark {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 38px;
+  height: 38px;
+  border-radius: 50%;
+  background-color: var(--color-accent);
+  color: var(--color-text);
+}
+
+.nav-links {
+  display: flex;
+  align-items: center;
+  gap: 28px;
+}
+
+.nav-links a {
+  font-size: 0.95rem;
+  font-weight: 500;
+  color: var(--color-text);
+  padding-block: 4px;
+  position: relative;
+  transition: color 0.2s ease;
+}
+
+.nav-links a::after {
+  content: '';
+  position: absolute;
+  left: 0;
+  bottom: 0;
+  width: 100%;
+  height: 2px;
+  background-color: var(--color-accent);
+  transform: scaleX(0);
+  transform-origin: left;
+  transition: transform 0.2s ease;
+}
+
+.nav-links a:hover,
+.nav-links a:focus-visible {
+  color: var(--color-primary);
+}
+
+.nav-links a:hover::after,
+.nav-links a:focus-visible::after {
+  transform: scaleX(1);
+}
+
+/* ==========================================================================
+   2. Hero Section
+   ========================================================================== */
+
+.hero {
+  padding-block: 64px 72px;
+}
+
+.hero-grid {
+  display: grid;
+  grid-template-columns: minmax(0, 1.05fr) minmax(0, 0.95fr);
+  align-items: center;
+  gap: 48px;
+}
+
+.hero-content h1 {
+  font-size: clamp(2.15rem, 4vw, 3.35rem);
+  font-weight: 700;
+  margin-bottom: 18px;
+}
+
+.hero-description {
+  font-size: 1.03rem;
+  color: var(--color-text);
+  max-width: 52ch;
+  margin-bottom: 28px;
+}
+
+.hero-actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 14px;
+}
+
+.btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  padding: 13px 26px;
+  border-radius: 999px;
+  font-size: 0.95rem;
+  font-weight: 600;
+  transition: background-color 0.2s ease, transform 0.2s ease, border-color 0.2s ease;
+}
+
+.btn-primary {
+  background-color: var(--color-primary);
+  color: var(--bg-surface);
+  border: 2px solid var(--color-primary);
+}
+
+.btn-primary:hover,
+.btn-primary:focus-visible {
+  background-color: var(--color-primary-dark);
+  border-color: var(--color-primary-dark);
+  transform: translateY(-1px);
+}
+
+.btn-secondary {
+  background-color: var(--color-secondary);
+  color: var(--bg-surface);
+  border: 2px solid var(--color-secondary);
+}
+
+.btn-secondary:hover,
+.btn-secondary:focus-visible {
+  background-color: var(--color-primary);
+  border-color: var(--color-primary);
+  transform: translateY(-1px);
+}
+
+.hero-media {
+  min-width: 0;
+}
+
+.hero-image-frame {
+  background-color: var(--bg-surface);
+  padding: 14px;
+  border-radius: var(--radius-lg);
+  border: 1px solid var(--color-accent);
+  box-shadow: var(--shadow-soft);
+}
+
+.hero-image-frame img {
+  width: 100%;
+  aspect-ratio: 4 / 3;
+  object-fit: cover;
+  border-radius: calc(var(--radius-lg) - 6px);
+}
+
+/* ==========================================================================
+   3. Our Menu Section
+   ========================================================================== */
+
+.menu-section {
+  padding-block: 68px 76px;
+  background-color: var(--bg-section-alt);
+  border-top: 1px solid var(--border-warm);
+  border-bottom: 1px solid var(--border-warm);
+}
+
+.section-heading {
+  text-align: center;
+  max-width: 640px;
+  margin-inline: auto;
+  margin-bottom: 42px;
+}
+
+.section-heading h2 {
+  font-size: clamp(1.85rem, 3vw, 2.5rem);
+  margin-bottom: 12px;
+}
+
+.section-subtitle {
+  color: var(--color-text);
+  font-size: 0.98rem;
+}
+
+.product-grid {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: 24px;
+}
+
+.product-card {
+  min-width: 0;
+  background-color: var(--bg-surface);
+  border: 1px solid var(--border-warm);
+  border-radius: var(--radius-md);
+  overflow: hidden;
+  box-shadow: 0 6px 18px rgba(48, 39, 42, 0.06);
+  display: flex;
+  flex-direction: column;
+}
+
+.product-image-wrap {
+  width: 100%;
+  aspect-ratio: 4 / 3;
+  overflow: hidden;
+  background-color: var(--color-accent-soft);
+}
+
+.product-image-wrap img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+
+.product-body {
+  padding: 18px;
+  display: flex;
+  flex-direction: column;
+  flex: 1;
+}
+
+.product-body h3 {
+  font-size: 1.18rem;
+  margin-bottom: 8px;
+}
+
+.product-desc {
+  font-size: 0.88rem;
+  color: var(--color-text);
+  margin-bottom: 14px;
+  flex: 1;
+}
+
+.product-price {
+  font-size: 0.9rem;
+  font-weight: 500;
+  color: var(--color-text);
+  padding-top: 10px;
+  border-top: 1px dashed var(--color-accent);
+}
+
+.product-price span {
+  font-weight: 600;
+  color: var(--color-secondary);
+}
+
+.menu-note {
+  text-align: center;
+  margin-top: 30px;
+  font-size: 0.92rem;
+  color: var(--color-text);
+}
+
+/* ==========================================================================
+   4. About Us Section
+   ========================================================================== */
+
+.about-section {
+  padding-block: 72px;
+}
+
+.about-box {
+  background-color: var(--bg-surface);
+  border: 1px solid var(--border-warm);
+  border-radius: var(--radius-lg);
+  padding: 48px 40px;
+  box-shadow: var(--shadow-soft);
+}
+
+.about-header {
+  text-align: center;
+  max-width: 680px;
+  margin-inline: auto;
+  margin-bottom: 36px;
+}
+
+.about-header h2 {
+  font-size: clamp(1.8rem, 3vw, 2.35rem);
+  margin-bottom: 12px;
+}
+
+.about-lead {
+  color: var(--color-text);
+  font-size: 0.98rem;
+}
+
+.about-pillars {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 24px;
+}
+
+.pillar {
+  background-color: var(--bg-cream);
+  border: 1px solid var(--border-warm);
+  border-top: 3px solid var(--color-accent);
+  border-radius: var(--radius-md);
+  padding: 24px 22px;
+}
+
+.pillar h3 {
+  font-size: 1.2rem;
+  margin-bottom: 8px;
+}
+
+.pillar p {
+  font-size: 0.9rem;
+  color: var(--color-text);
+}
+
+/* ==========================================================================
+   5. Footer
+   ========================================================================== */
+
+.site-footer {
+  background-color: var(--color-primary);
+  color: var(--bg-cream);
+  padding-top: 52px;
+}
+
+.footer-grid {
+  display: grid;
+  grid-template-columns: minmax(0, 1.2fr) minmax(0, 1fr) minmax(0, 0.9fr);
+  gap: 36px;
+  padding-bottom: 40px;
+}
+
+.site-footer h3,
+.site-footer h4 {
+  color: var(--bg-cream);
+  margin-bottom: 12px;
+}
+
+.site-footer h3 {
+  font-size: 1.5rem;
+}
+
+.site-footer h4 {
+  font-size: 1.05rem;
+}
+
+.footer-brand p {
+  color: #F4E9E3;
+  font-size: 0.92rem;
+  max-width: 34ch;
+}
+
+.footer-contact ul {
+  display: grid;
+  gap: 8px;
+  font-size: 0.9rem;
+  color: #F4E9E3;
+}
+
+.footer-contact li {
+  overflow-wrap: anywhere;
+}
+
+.footer-contact a {
+  text-decoration: underline;
+  text-underline-offset: 3px;
+}
+
+.footer-contact a:hover {
+  color: var(--color-accent);
+}
+
+.social-links {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+}
+
+.social-links a {
+  display: inline-flex;
+  align-items: center;
+  gap: 10px;
+  color: #F4E9E3;
+  font-size: 0.92rem;
+  transition: color 0.2s ease;
+}
+
+.social-links a:hover {
+  color: var(--color-accent);
+}
+
+.footer-bottom {
+  border-top: 1px solid rgba(198, 163, 106, 0.35);
+  padding-block: 18px;
+  text-align: center;
+  font-size: 0.85rem;
+  color: #EADBD3;
+}
+
+/* ==========================================================================
+   Responsive Breakpoints (Tablet & Mobile 375px)
+   ========================================================================== */
+
+@media (max-width: 960px) {
+  .hero-grid {
+    grid-template-columns: 1fr;
+    gap: 32px;
+  }
+
+  .hero-content {
+    text-align: center;
+  }
+
+  .hero-description {
+    margin-inline: auto;
+  }
+
+  .hero-actions {
+    justify-content: center;
+  }
+
+  .product-grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 20px;
+  }
+
+  .about-pillars {
+    grid-template-columns: 1fr;
+  }
+
+  .footer-grid {
+    grid-template-columns: 1fr;
+    gap: 28px;
+  }
+}
+
+@media (max-width: 600px) {
+  .container {
+    padding-inline: 16px;
+  }
+
+  .navbar {
+    flex-direction: column;
+    gap: 10px;
+    padding-block: 12px;
+  }
+
+  .brand {
+    font-size: 1.25rem;
+  }
+
+  .brand-mark {
+    width: 32px;
+    height: 32px;
+  }
+
+  .nav-links {
+    width: 100%;
+    justify-content: center;
+    gap: 18px;
+  }
+
+  .nav-links a {
+    font-size: 0.9rem;
+  }
+
+  .hero {
+    padding-block: 36px 48px;
+  }
+
+  .hero-content h1 {
+    font-size: 1.85rem;
+  }
+
+  .hero-description {
+    font-size: 0.94rem;
+  }
+
+  .btn {
+    padding: 11px 20px;
+    font-size: 0.9rem;
+  }
+
+  .hero-image-frame {
+    padding: 10px;
+  }
+
+  .menu-section {
+    padding-block: 48px 54px;
+  }
+
+  .section-heading {
+    margin-bottom: 28px;
+  }
+
+  /* Two product cards per row at 375px */
+  .product-grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 12px;
+  }
+
+  .product-body {
+    padding: 12px;
+  }
+
+  .product-body h3 {
+    font-size: 0.98rem;
+    margin-bottom: 6px;
+  }
+
+  .product-desc {
+    font-size: 0.78rem;
+    line-height: 1.45;
+    margin-bottom: 10px;
+  }
+
+  .product-price {
+    font-size: 0.8rem;
+    padding-top: 8px;
+  }
+
+  .about-section {
+    padding-block: 48px;
+  }
+
+  .about-box {
+    padding: 28px 18px;
+  }
+
+  .pillar {
+    padding: 18px 16px;
+  }
+
+  .site-footer {
+    padding-top: 40px;
+  }
+}
+
+@media (max-width: 340px) {
+  .product-grid {
+    grid-template-columns: 1fr;
+  }
+}
